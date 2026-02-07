@@ -1,0 +1,19 @@
+{
+  "name": "hp-builder-api",
+  "version": "1.0.0",
+  "description": "HP Builder バックエンドAPI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["hp-builder", "website", "automation"],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "multer": "^2.0.2"
+  }
+}

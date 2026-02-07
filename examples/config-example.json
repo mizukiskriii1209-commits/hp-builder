@@ -1,0 +1,50 @@
+{
+  "orderKey": "20260101-ABCD",
+  "createdAt": "2026-01-01T09:00:00.000Z",
+  "company": {
+    "name": "株式会社サンプル",
+    "representative": "山田太郎",
+    "industry": "IT",
+    "address": "東京都渋谷区〇〇1-2-3",
+    "phone": "03-1234-5678",
+    "email": "info@example.com",
+    "hours": "9:00-18:00",
+    "holidays": "土日祝",
+    "website": "https://example.com",
+    "sns": "@example_official"
+  },
+  "purpose": "新規顧客獲得、ブランディング強化",
+  "plan": "スタンダードプラン（5ページ）",
+  "pages": "",
+  "design": {
+    "style": "modern",
+    "color": "ブルー系",
+    "font": "noto-sans",
+    "layout": "centered",
+    "template": "",
+    "brandColor": "#0066cc",
+    "referenceUrls": "https://example-reference.com"
+  },
+  "content": {
+    "catchcopy": "未来を創るテクノロジー",
+    "strengths": "10年以上の実績、24時間サポート、業界最安値",
+    "services": "Webシステム開発、アプリ開発、コンサルティング",
+    "greeting": "代表の山田です。お客様の課題解決に全力で取り組みます。",
+    "achievements": "導入企業500社以上、顧客満足度98%",
+    "pricing": "基本プラン: 月額10万円〜",
+    "faq": "Q: 納期はどのくらいですか？ A: 通常2-3ヶ月です。"
+  },
+  "materials": {
+    "logoStatus": "ロゴあり",
+    "photoStatus": "自社写真がある",
+    "otherRequests": "スマートフォン対応必須"
+  },
+  "files": [
+    {
+      "originalName": "logo.png",
+      "savedAs": "files-1234567890.png",
+      "size": 50000,
+      "type": "image/png"
+    }
+  ]
+}

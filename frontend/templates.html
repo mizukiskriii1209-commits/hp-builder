@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>テンプレートギャラリー | SYNQAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark: #0f172a;
+  --blue: #3b82f6;
+  --blue-hover: #2563eb;
+  --orange: #f97316;
+  --orange-hover: #ea580c;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-400: #94a3b8;
+  --gray-500: #64748b;
+  --gray-600: #475569;
+  --gray-700: #334155;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 3px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+  --shadow-md: 0 4px 12px rgba(15,23,42,.08), 0 2px 4px rgba(15,23,42,.04);
+  --shadow-lg: 0 12px 32px rgba(15,23,42,.12), 0 4px 8px rgba(15,23,42,.06);
+  --transition: .25s cubic-bezier(.4,0,.2,1);
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans JP', sans-serif;
+  background: var(--bg);
+  color: var(--dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Header ─── */
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--gray-200);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,.92);
+}
+
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-500);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.header-back:hover { color: var(--blue); }
+.header-back svg { width: 16px; height: 16px; }
+
+.header-logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--dark);
+  text-decoration: none;
+}
+.header-logo span { color: var(--blue); }
+
+/* ─── Hero ─── */
+.hero {
+  text-align: center;
+  padding: 56px 24px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+.hero h1 .accent { color: var(--blue); }
+.hero p {
+  font-size: 16px;
+  color: var(--gray-500);
+  max-width: 540px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ─── Filter ─── */
+.filter-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.filter-btn {
+  padding: 8px 20px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--gray-600);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.filter-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+  background: rgba(59,130,246,.04);
+}
+.filter-btn.active {
+  background: var(--blue);
+  color: var(--white);
+  border-color: var(--blue);
+  box-shadow: 0 2px 8px rgba(59,130,246,.3);
+}
+
+/* ─── Grid ─── */
+.grid-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+@media (max-width: 1024px) {
+  .template-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .template-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hero { padding: 40px 20px 28px; }
+  .filter-bar { gap: 8px; }
+  .filter-btn { padding: 7px 16px; font-size: 13px; }
+}
+
+/* ─── Card ─── */
+.template-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+.template-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--gray-100);
+  overflow: hidden;
+}
+.card-thumbnail iframe {
+  width: 1280px;
+  height: 800px;
+  border: none;
+  transform: scale(.25);
+  transform-origin: top left;
+  pointer-events: none;
+}
+.card-thumbnail-overlay {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.card-body {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-name {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.tag-category {
+  background: rgba(59,130,246,.1);
+  color: var(--blue);
+}
+.tag-style {
+  background: rgba(249,115,22,.1);
+  color: var(--orange);
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--gray-500);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.btn-primary {
+  background: var(--blue);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--blue-hover);
+  box-shadow: 0 2px 8px rgba(59,130,246,.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+  border: 1.5px solid var(--gray-200);
+}
+.btn-outline:hover {
+  border-color: var(--blue);
+  background: rgba(59,130,246,.04);
+}
+
+/* ─── Bottom CTA ─── */
+.bottom-cta {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+.cta-box {
+  background: linear-gradient(135deg, var(--dark) 0%, #1e293b 100%);
+  border-radius: 16px;
+  padding: 48px 40px;
+  text-align: center;
+  color: var(--white);
+}
+.cta-box h2 {
+  font-size: clamp(20px, 3.5vw, 26px);
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.cta-box p {
+  color: var(--gray-400);
+  font-size: 15px;
+  margin-bottom: 28px;
+  line-height: 1.7;
+}
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.btn-cta-primary {
+  background: var(--orange);
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-cta-primary:hover {
+  background: var(--orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(249,115,22,.4);
+}
+.btn-cta-secondary {
+  background: rgba(255,255,255,.1);
+  color: var(--white);
+  padding: 12px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,.15);
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.btn-cta-secondary:hover {
+  background: rgba(255,255,255,.18);
+  border-color: rgba(255,255,255,.3);
+}
+
+@media (max-width: 640px) {
+  .cta-box { padding: 36px 24px; }
+  .cta-buttons { flex-direction: column; align-items: stretch; }
+  .btn-cta-primary, .btn-cta-secondary { justify-content: center; }
+}
+
+/* ─── No results ─── */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 64px 24px;
+  color: var(--gray-400);
+  font-size: 15px;
+}
+.no-results-icon { font-size: 40px; margin-bottom: 12px; }
+
+/* ─── Count ─── */
+.result-count {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--gray-400);
+  font-weight: 500;
+}
+.result-count strong {
+  color: var(--dark);
+  font-weight: 700;
+}
+
+/* ─── Animations ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.template-card {
+  animation: fadeInUp .4s ease both;
+}
+.template-card:nth-child(1)  { animation-delay: .05s; }
+.template-card:nth-child(2)  { animation-delay: .1s; }
+.template-card:nth-child(3)  { animation-delay: .15s; }
+.template-card:nth-child(4)  { animation-delay: .2s; }
+.template-card:nth-child(5)  { animation-delay: .25s; }
+.template-card:nth-child(6)  { animation-delay: .3s; }
+.template-card:nth-child(7)  { animation-delay: .35s; }
+.template-card:nth-child(8)  { animation-delay: .4s; }
+.template-card:nth-child(9)  { animation-delay: .45s; }
+.template-card:nth-child(10) { animation-delay: .5s; }
+
+.template-card.hidden {
+  display: none;
+}
+</style>
+</head>
+<body>
+
+<!-- ━━ Header ━━ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="index.html" class="header-back">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+      トップに戻る
+    </a>
+    <a href="index.html" class="header-logo">SYNQ<span>AI</span></a>
+  </div>
+</header>
+
+<!-- ━━ Hero ━━ -->
+<section class="hero">
+  <h1>制作実績から選ぶ<br><span class="accent">テンプレートギャラリー</span></h1>
+  <p>実際に稼働しているサイトをベースにしたテンプレート。<br>気に入ったデザインを選んで、あなたのビジネスに合わせてカスタマイズできます。</p>
+</section>
+
+<!-- ━━ Filter ━━ -->
+<div class="filter-section">
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-filter="all">すべて</button>
+    <button class="filter-btn" data-filter="建設・工事">建設・工事</button>
+    <button class="filter-btn" data-filter="美容・サロン">美容・サロン</button>
+    <button class="filter-btn" data-filter="医療・福祉">医療・福祉</button>
+    <button class="filter-btn" data-filter="士業">士業</button>
+    <button class="filter-btn" data-filter="コンサル・サービス">コンサル・サービス</button>
+  </div>
+</div>
+
+<!-- ━━ Result Count ━━ -->
+<div class="result-count" id="resultCount"></div>
+
+<!-- ━━ Grid ━━ -->
+<section class="grid-section">
+  <div class="template-grid" id="templateGrid">
+    <!-- Cards are rendered by JS -->
+  </div>
+</section>
+
+<!-- ━━ Bottom CTA ━━ -->
+<section class="bottom-cta">
+  <div class="cta-box">
+    <h2>テンプレートは決まりましたか？</h2>
+    <p>お選びいただいたテンプレートをベースに、業種・ブランドに合わせて<br>プロがカスタマイズいたします。まずはお気軽にご相談ください。</p>
+    <div class="cta-buttons">
+      <a href="intake.html" class="btn-cta-primary">
+        ヒアリングフォームへ
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="picker.html" class="btn-cta-secondary">
+        デザインピッカーへ
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+// ─── Template Data ───
+const templates = [
+  {
+    id: "saika",
+    name: "彩架建設",
+    category: "建設・工事",
+    style: "高級感",
+    desc: "ダークテーマ、ゴールドアクセント、施工実績ギャラリー",
+    url: "http://210.131.216.178:8080/company-1/"
+  },
+  {
+    id: "wallhearts",
+    name: "ウォールハーツ",
+    category: "建設・工事",
+    style: "モダン",
+    desc: "ウォームトーン、レイヤードヒーロー、口コミセクション",
+    url: "http://210.131.216.178:8080/company-5/"
+  },
+  {
+    id: "diana-active",
+    name: "ダイアナ アクティブ",
+    category: "美容・サロン",
+    style: "高級感",
+    desc: "エディトリアル風、縦書きラベル、明朝体",
+    url: "http://210.131.216.178:8080/nara-diana-active/"
+  },
+  {
+    id: "graces",
+    name: "GRACES",
+    category: "美容・サロン",
+    style: "やさしい",
+    desc: "ナチュラルグリーン、丸い要素、有機的レイアウト",
+    url: "http://210.131.216.178:8080/nara-graces/"
+  },
+  {
+    id: "gratitude",
+    name: "Gratitude",
+    category: "コンサル・サービス",
+    style: "モダン",
+    desc: "タイポグラフィ重視、ネイビー×コーラル、装飾数字",
+    url: "http://210.131.216.178:8080/nara-gratitude/"
+  },
+  {
+    id: "kanaels",
+    name: "KANAELs",
+    category: "医療・福祉",
+    style: "やさしい",
+    desc: "スカイブルー、丸ゴシック、水彩SVG装飾",
+    url: "http://210.131.216.178:8080/nara-kanaels/"
+  },
+  {
+    id: "excellent-qu",
+    name: "エクセレントクゥ",
+    category: "美容・サロン",
+    style: "和風",
+    desc: "チャコール×朱赤、縦書きヒーロー、侘び寂び",
+    url: "http://210.131.216.178:8080/nara-excellent-qu/"
+  },
+  {
+    id: "egao-office",
+    name: "えがおオフィス",
+    category: "士業",
+    style: "シンプル",
+    desc: "フォレストグリーン、FAQ、業務一覧、電話CTA",
+    url: "http://210.131.216.178:8080/nara-egao-office/"
+  },
+  {
+    id: "aquaworks",
+    name: "AQUA WORKS",
+    category: "建設・工事",
+    style: "ポップ",
+    desc: "水のモチーフ、バブルアニメーション、緊急対応CTA",
+    url: "http://210.131.216.178:8080/aquaworks/"
+  },
+  {
+    id: "takahashi",
+    name: "高橋建設",
+    category: "建設・工事",
+    style: "高級感",
+    desc: "フルリッチモーション、カスタムカーソル、水平スクロール実績",
+    url: "http://210.131.216.178:8080/takahashi/"
+  }
+];
+
+// ─── Style → color mapping ───
+const styleColors = {
+  "高級感":   { bg: "rgba(234,179,8,.1)",    text: "#b45309" },
+  "モダン":   { bg: "rgba(99,102,241,.1)",   text: "#4f46e5" },
+  "やさしい": { bg: "rgba(16,185,129,.1)",   text: "#059669" },
+  "和風":     { bg: "rgba(220,38,38,.08)",   text: "#b91c1c" },
+  "シンプル":  { bg: "rgba(100,116,139,.1)",  text: "#475569" },
+  "ポップ":   { bg: "rgba(236,72,153,.1)",   text: "#db2777" }
+};
+
+// ─── Arrow icon SVG ───
+const arrowSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>';
+const externalSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+// ─── Render Cards ───
+function renderCards(filteredTemplates) {
+  const grid = document.getElementById('templateGrid');
+  const countEl = document.getElementById('resultCount');
+
+  if (filteredTemplates.length === 0) {
+    grid.innerHTML = '<div class="no-results"><div class="no-results-icon">🔍</div>該当するテンプレートがありません</div>';
+    countEl.innerHTML = '';
+    return;
+  }
+
+  countEl.innerHTML = '<strong>' + filteredTemplates.length + '</strong> 件のテンプレート';
+
+  grid.innerHTML = filteredTemplates.map(function(t, i) {
+    var sc = styleColors[t.style] || { bg: 'rgba(100,116,139,.1)', text: '#475569' };
+    return '' +
+      '<div class="template-card" data-category="' + t.category + '" style="animation-delay:' + (i * .05 + .05) + 's">' +
+        '<div class="card-thumbnail">' +
+          '<iframe src="' + t.url + '" loading="lazy" sandbox="allow-same-origin" tabindex="-1" title="' + t.name + ' プレビュー"></iframe>' +
+          '<a href="' + t.url + '" target="_blank" rel="noopener" class="card-thumbnail-overlay" aria-label="' + t.name + ' のプレビューを開く"></a>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<div class="card-name">' + t.name + '</div>' +
+          '<div class="card-tags">' +
+            '<span class="tag tag-category">' + t.category + '</span>' +
+            '<span class="tag tag-style" style="background:' + sc.bg + ';color:' + sc.text + '">' + t.style + '</span>' +
+          '</div>' +
+          '<div class="card-desc">' + t.desc + '</div>' +
+          '<div class="card-actions">' +
+            '<a href="' + t.url + '" target="_blank" rel="noopener" class="btn btn-outline">プレビューを見る ' + externalSvg + '</a>' +
+            '<a href="intake.html?template=' + t.id + '" class="btn btn-primary">このテンプレートで申し込む ' + arrowSvg + '</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }).join('');
+}
+
+// ─── Filter Logic ───
+var currentFilter = 'all';
+
+document.getElementById('filterBar').addEventListener('click', function(e) {
+  var btn = e.target.closest('.filter-btn');
+  if (!btn) return;
+
+  document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+
+  currentFilter = btn.dataset.filter;
+  applyFilter();
+});
+
+function applyFilter() {
+  var filtered = currentFilter === 'all'
+    ? templates
+    : templates.filter(function(t) { return t.category === currentFilter; });
+  renderCards(filtered);
+}
+
+// ─── Init ───
+applyFilter();
+</script>
+</body>
+</html>

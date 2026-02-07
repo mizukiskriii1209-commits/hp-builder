@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HP制作ヒアリングシート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #fafafa;
+  --card: #fff;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --accent-light: #dbeafe;
+  --accent-bg: #eff6ff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --error: #ef4444;
+  --error-bg: #fef2f2;
+  --success: #22c55e;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,.1);
+  --font: 'Inter', 'Noto Sans JP', sans-serif;
+  --transition: .2s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Back Link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 20px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+.back-link:hover { color: var(--accent); }
+.back-link svg { width: 16px; height: 16px; }
+
+/* Header */
+.form-header {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.04);
+}
+.form-header-inner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+.form-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+.form-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+/* Progress Bar */
+.progress-bar {
+  display: flex;
+  gap: 0;
+  position: relative;
+  margin: 0 -20px;
+  padding: 0 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.progress-bar::-webkit-scrollbar { display: none; }
+
+.progress-step {
+  flex: 1;
+  min-width: 90px;
+  text-align: center;
+  padding: 12px 6px 16px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: relative;
+  cursor: pointer;
+  transition: color var(--transition);
+  white-space: nowrap;
+}
+.progress-step::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--border);
+  border-radius: 3px 3px 0 0;
+  transition: background var(--transition);
+}
+.progress-step.active { color: var(--accent); font-weight: 600; }
+.progress-step.active::after { background: var(--accent); }
+.progress-step.completed { color: var(--success); }
+.progress-step.completed::after { background: var(--success); }
+
+.progress-step .step-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 auto 4px;
+  transition: all var(--transition);
+}
+.progress-step.active .step-num {
+  background: var(--accent);
+  color: #fff;
+}
+.progress-step.completed .step-num {
+  background: var(--success);
+  color: #fff;
+}
+
+/* Main */
+.form-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+}
+
+/* Section Card */
+.section {
+  display: none;
+  animation: fadeIn .35s ease;
+}
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+/* Form Elements */
+.form-group {
+  margin-bottom: 24px;
+}
+.form-group:last-child { margin-bottom: 0; }
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+.form-label .required {
+  color: var(--error);
+  margin-left: 4px;
+  font-size: 12px;
+}
+.form-label .optional {
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 6px;
+}
+.form-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+input[type="color"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  font-family: var(--font);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+input.error, select.error, textarea.error {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+}
+
+.error-msg {
+  display: none;
+  font-size: 12px;
+  color: var(--error);
+  margin-top: 6px;
+  align-items: center;
+  gap: 4px;
+}
+.error-msg.show { display: flex; }
+.error-msg svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+/* Checkbox / Radio */
+.check-group, .radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.check-group.horizontal, .radio-group.horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.check-item, .radio-item {
+  position: relative;
+}
+.check-item label, .radio-item label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all var(--transition);
+  user-select: none;
+}
+.check-item label:hover, .radio-item label:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.check-item input, .radio-item input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.check-item input:checked + label,
+.radio-item input:checked + label {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-hover);
+  font-weight: 500;
+}
+
+.check-icon, .radio-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.radio-icon { border-radius: 50%; }
+
+.check-item input:checked ~ label .check-icon,
+.radio-item input:checked ~ label .radio-icon {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.check-item input:checked ~ label .check-icon::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg) translateY(-1px);
+}
+.radio-item input:checked ~ label .radio-icon::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Plan Cards */
+.plan-card {
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+}
+.plan-card:hover { border-color: var(--accent); }
+.plan-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+.plan-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+}
+.plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.plan-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+.plan-price {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.plan-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+.plan-pages {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.plan-card.selected .plan-pages { display: flex; }
+.plan-pages .check-item label {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* Color Picker */
+.color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.color-input-wrap input[type="color"] {
+  width: 48px;
+  height: 48px;
+  padding: 4px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.color-input-wrap input[type="text"] {
+  flex: 1;
+}
+
+/* Color Chips */
+.color-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.color-chip {
+  position: relative;
+}
+.color-chip input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.color-chip label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 2px solid var(--border);
+  border-radius: 100px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.color-chip label:hover { border-color: var(--accent); }
+.color-chip input:checked + label {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-hover);
+}
+.color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.1);
+}
+
+/* File Upload Mock */
+.upload-area {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-sm);
+  padding: 32px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--bg);
+}
+.upload-area:hover, .upload-area.dragover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.upload-area svg {
+  width: 40px;
+  height: 40px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.upload-area .upload-text {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.upload-area .upload-text strong {
+  color: var(--accent);
+}
+.upload-area .upload-hint {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.upload-preview {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--accent-bg);
+  border-radius: var(--radius-sm);
+  margin-top: 12px;
+  font-size: 13px;
+}
+.upload-preview.show { display: flex; }
+.upload-preview .file-name { flex: 1; font-weight: 500; color: var(--accent); }
+.upload-preview .remove-file {
+  background: none;
+  border: none;
+  color: var(--error);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Design Picker Result */
+.design-result {
+  background: var(--accent-bg);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.design-result h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.design-result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.design-result-item {
+  font-size: 13px;
+}
+.design-result-item .dr-label {
+  color: var(--text-secondary);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+.design-result-item .dr-value {
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+/* Confirm Section */
+.confirm-group {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.confirm-group:first-child { padding-top: 0; }
+.confirm-group:last-child { border-bottom: none; padding-bottom: 0; }
+.confirm-group h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 12px;
+}
+.confirm-row {
+  display: flex;
+  padding: 6px 0;
+  font-size: 14px;
+  gap: 12px;
+}
+.confirm-row .c-label {
+  width: 140px;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.confirm-row .c-value {
+  flex: 1;
+  color: var(--text);
+  word-break: break-word;
+}
+.confirm-row .c-value:empty::after {
+  content: '—';
+  color: var(--border);
+}
+
+/* Navigation Buttons */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: var(--font);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(59,130,246,.3);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 12px rgba(59,130,246,.4);
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: var(--bg);
+  color: var(--text-secondary);
+  border: 2px solid var(--border);
+}
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+.btn-success {
+  background: var(--success);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(34,197,94,.3);
+}
+.btn-success:hover:not(:disabled) {
+  background: #16a34a;
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 2px solid var(--border);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn svg { width: 18px; height: 18px; }
+
+/* Sub-options toggle */
+.sub-options {
+  display: none;
+  margin-top: 12px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+}
+.sub-options.show { display: block; }
+
+/* Conditional field */
+.conditional { display: none; }
+.conditional.show { display: block; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120px);
+  background: var(--text);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 9999;
+  transition: transform .4s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.toast svg { width: 20px; height: 20px; color: var(--success); }
+
+/* Section divider */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .card { padding: 20px; }
+  .form-header { padding: 16px 16px 0; }
+  .form-main { padding: 16px 16px 60px; }
+  .progress-step { min-width: 70px; font-size: 10px; padding: 8px 4px 12px; }
+  .progress-step .step-num { width: 22px; height: 22px; font-size: 10px; }
+  .nav-buttons { flex-direction: column; }
+  .nav-buttons .btn { width: 100%; }
+  .confirm-row { flex-direction: column; gap: 2px; }
+  .confirm-row .c-label { width: auto; }
+  .plan-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .check-group.horizontal, .radio-group.horizontal { flex-direction: column; }
+}
+
+/* Print Styles */
+@media print {
+  body { background: #fff; font-size: 11pt; }
+  .back-link, .form-header, .nav-buttons, .btn, .upload-area { display: none !important; }
+  .form-main { max-width: 100%; padding: 0; }
+  .section { display: none !important; }
+  .section.print-active { display: block !important; }
+  .card { box-shadow: none; border: 1px solid #ddd; padding: 16px; margin-bottom: 12px; page-break-inside: avoid; }
+  .confirm-group { page-break-inside: avoid; }
+  .section-title { font-size: 16pt; }
+  .confirm-row { font-size: 10pt; }
+
+  .print-header {
+    display: block !important;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333;
+  }
+  .print-header h1 { font-size: 18pt; }
+  .print-header p { font-size: 10pt; color: #666; }
+}
+.print-header { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Back Link -->
+<a href="index.html" class="back-link">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+  トップに戻る
+</a>
+
+<!-- Header -->
+<header class="form-header">
+  <div class="form-header-inner">
+    <h1 class="form-title">📋 HP制作ヒアリングシート</h1>
+    <p class="form-subtitle">制作に必要な情報をご入力ください。所要時間：約10〜15分</p>
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-step active" data-step="0"><span class="step-num">1</span>基本情報</div>
+      <div class="progress-step" data-step="1"><span class="step-num">2</span>サイトの目的</div>
+      <div class="progress-step" data-step="2"><span class="step-num">3</span>ページ構成</div>
+      <div class="progress-step" data-step="3"><span class="step-num">4</span>デザイン</div>
+      <div class="progress-step" data-step="4"><span class="step-num">5</span>コンテンツ</div>
+      <div class="progress-step" data-step="5"><span class="step-num">6</span>素材</div>
+      <div class="progress-step" data-step="6"><span class="step-num">7</span>確認</div>
+    </div>
+  </div>
+</header>
+
+<!-- Print Header -->
+<div class="print-header">
+  <h1>HP制作ヒアリングシート</h1>
+  <p id="printDate"></p>
+</div>
+
+<!-- Main -->
+<main class="form-main">
+
+  <!-- ===== Section 1: 基本情報 ===== -->
+  <div class="section active" id="section0">
+    <div class="card">
+      <h2 class="section-title">基本情報</h2>
+      <p class="section-desc">会社・事業の基本的な情報をご入力ください。</p>
+
+      <div class="form-group">
+        <label class="form-label">会社名<span class="required">必須</span></label>
+        <input type="text" id="companyName" placeholder="例：株式会社サンプル" data-required="true">
+        <div class="error-msg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-2h2v2h-2zm0-4V7h2v6h-2z"/></svg><span>会社名を入力してください</span></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">代表者名<span class="required">必須</span></label>
+        <input type="text" id="representativeName" placeholder="例：山田 太郎" data-required="true">
+        <div class="error-msg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-2h2v2h-2zm0-4V7h2v6h-2z"/></svg><span>代表者名を入力してください</span></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">業種<span class="optional">任意</span></label>
+        <select id="industry">
+          <option value="">選択してください</option>
+          <option value="建設">建設</option>
+          <option value="美容">美容</option>
+          <option value="医療">医療</option>
+          <option value="飲食">飲食</option>
+          <option value="IT">IT</option>
+          <option value="士業">士業</option>
+          <option value="教育">教育</option>
+          <option value="不動産">不動産</option>
+          <option value="製造">製造</option>
+          <option value="サービス">サービス</option>
+          <option value="その他">その他</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">住所<span class="optional">任意</span></label>
+        <input type="text" id="address" placeholder="例：東京都渋谷区○○1-2-3">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">電話番号<span class="required">必須</span></label>
+        <input type="tel" id="phone" placeholder="例：03-1234-5678" data-required="true">
+        <div class="error-msg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-2h2v2h-2zm0-4V7h2v6h-2z"/></svg><span>電話番号を入力してください</span></div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">メールアドレス<span class="required">必須</span></label>
+        <input type="email" id="email" placeholder="例：info@example.com" data-required="true">
+        <div class="error-msg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-2h2v2h-2zm0-4V7h2v6h-2z"/></svg><span>メールアドレスを入力してください</span></div>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="form-group">
+        <label class="form-label">営業時間<span class="optional">任意</span></label>
+        <input type="text" id="businessHours" placeholder="例：9:00〜18:00">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">定休日<span class="optional">任意</span></label>
+        <input type="text" id="holidays" placeholder="例：土日祝、水曜日">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">既存WebサイトURL<span class="optional">任意</span></label>
+        <input type="url" id="existingUrl" placeholder="https://">
+        <p class="form-hint">現在のサイトがあればご入力ください</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">SNSアカウント<span class="optional">任意</span></label>
+        <input type="text" id="snsAccounts" placeholder="例：Instagram: @sample, Facebook: /sample">
+        <p class="form-hint">Instagram / Facebook / Twitter(X) / LINE 等</p>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <div></div>
+      <button class="btn btn-primary" onclick="nextSection()">
+        次へ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Section 2: サイトの目的 ===== -->
+  <div class="section" id="section1">
+    <div class="card">
+      <h2 class="section-title">サイトの目的</h2>
+      <p class="section-desc">ホームページで何を実現したいですか？（複数選択OK）</p>
+
+      <div class="form-group">
+        <label class="form-label">サイトの目的<span class="required">必須</span></label>
+        <div class="check-group" id="sitePurpose">
+          <div class="check-item">
+            <input type="checkbox" id="purpose_card" value="名刺代わり（会社の存在を知ってもらいたい）">
+            <label for="purpose_card"><span class="check-icon"></span>🏢 名刺代わり（会社の存在を知ってもらいたい）</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="purpose_attract" value="集客（新規のお客さんを増やしたい）">
+            <label for="purpose_attract"><span class="check-icon"></span>📈 集客（新規のお客さんを増やしたい）</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="purpose_recruit" value="採用（人材を募集したい）">
+            <label for="purpose_recruit"><span class="check-icon"></span>👥 採用（人材を募集したい）</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="purpose_brand" value="ブランディング（信頼感・高級感を出したい）">
+            <label for="purpose_brand"><span class="check-icon"></span>✨ ブランディング（信頼感・高級感を出したい）</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="purpose_ec" value="通販・EC（商品を販売したい）">
+            <label for="purpose_ec"><span class="check-icon"></span>🛒 通販・EC（商品を販売したい）</label>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" id="purpose_other" value="その他">
+            <label for="purpose_other"><span class="check-icon"></span>📝 その他</label>
+          </div>
+        </div>
+        <div class="error-msg" id="purposeError"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-2h2v2h-2zm0-4V7h2v6h-2z"/></svg><span>目的を1つ以上選択してください</span></div>
+        <div class="sub-options" id="purposeOtherText">
+          <input type="text" id="purposeOtherInput" placeholder="具体的にご記入ください">
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="form-group">
+        <label class="form-label">主なお客さんの層は？<span class="optional">任意</span></label>
+        <input type="text" id="targetAudience" placeholder="例：30〜50代の女性、近隣の住宅オーナー">
+        <p class="form-hint">年齢層、性別、地域、職業などをイメージしてください</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">競合・参考サイト<span class="optional">任意</span></label>
+        <input type="url" id="competitorUrl" placeholder="https://">
+        <p class="form-hint">「こんな雰囲気がいい」と思うサイトがあれば</p>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevSection()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        前へ
+      </button>
+      <button class="btn btn-primary" onclick="nextSection()">
+        次へ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Section 3: ページ構成 ===== -->
+  <div class="section" id="section2">
+    <div class="card">
+      <h2 class="section-title">ページ構成</h2>
+      <p class="section-desc">ご希望のプランを選択してください。</p>
+
+      <div class="form-group" id="planGroup">
+        <!-- Light Plan -->
+        <div class="plan-card" id="planLight" onclick="selectPlan('light')">
+          <input type="radio" name="plan" value="light" id="planLightRadio">
+          <div class="plan-header">
+            <span class="plan-name">💡 ライトプラン（1ページ完結型）</span>
+            <span class="plan-price">15万円〜</span>
+          </div>
+          <p class="plan-desc">トップ+会社概要+サービス+お問い合わせを1ページにまとめたシンプルな構成です。</p>
+        </div>
+
+        <!-- Standard Plan -->
+        <div class="plan-card" id="planStandard" onclick="selectPlan('standard')">
+          <input type="radio" name="plan" value="standard" id="planStandardRadio">
+          <div class="plan-header">
+            <span class="plan-name">⭐ スタンダードプラン（3〜5ページ）</span>
+            <span class="plan-price">30万円〜</span>
+          </div>
+          <p class="plan-desc">必要なページを組み合わせてカスタマイズできます。</p>
+          <div class="plan-pages">
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">必要なページを選択してください：</p>
+            <div class="check-item">
+              <input type="checkbox" id="sp_top" value="トップページ" checked disabled>
+              <label for="sp_top"><span class="check-icon"></span>トップページ（必須）</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_service" value="サービス紹介">
+              <label for="sp_service"><span class="check-icon"></span>サービス紹介</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_about" value="会社概要">
+              <label for="sp_about"><span class="check-icon"></span>会社概要</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_works" value="実績・事例">
+              <label for="sp_works"><span class="check-icon"></span>実績・事例</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_contact" value="お問い合わせ">
+              <label for="sp_contact"><span class="check-icon"></span>お問い合わせ</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_staff" value="スタッフ紹介">
+              <label for="sp_staff"><span class="check-icon"></span>スタッフ紹介</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_price" value="料金表">
+              <label for="sp_price"><span class="check-icon"></span>料金表</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_faq" value="よくある質問">
+              <label for="sp_faq"><span class="check-icon"></span>よくある質問</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="sp_access" value="アクセス（地図付き）">
+              <label for="sp_access"><span class="check-icon"></span>アクセス（地図付き）</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Premium Plan -->
+        <div class="plan-card" id="planPremium" onclick="selectPlan('premium')">
+          <input type="radio" name="plan" value="premium" id="planPremiumRadio">
+          <div class="plan-header">
+            <span class="plan-name">👑 プレミアムプラン（6ページ以上）</span>
+            <span class="plan-price">50万円〜</span>
+          </div>
+          <p class="plan-desc">スタンダードプランの全ページ + 追加オプションページを含むフル構成です。</p>
+          <div class="plan-pages">
+            <p style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">追加オプション：</p>
+            <div class="check-item">
+              <input type="checkbox" id="pp_recruit" value="採用ページ">
+              <label for="pp_recruit"><span class="check-icon"></span>採用ページ</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="pp_blog" value="ブログ・お知らせ">
+              <label for="pp_blog"><span class="check-icon"></span>ブログ・お知らせ</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="pp_gallery" value="ギャラリー">
+              <label for="pp_gallery"><span class="check-icon"></span>ギャラリー</label>
+            </div>
+            <div class="check-item">
+              <input type="checkbox" id="pp_other" value="その他">
+              <label for="pp_other"><span class="check-icon"></span>その他</label>
+            </div>
+          </div>
+          <div class="sub-options" id="premiumOtherWrap">
+            <input type="text" id="premiumOtherInput" placeholder="その他のページ内容をご記入ください">
+          </div>
+        </div>
+        <div class="error-msg" id="planError"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-2h2v2h-2zm0-4V7h2v6h-2z"/></svg><span>プランを選択してください</span></div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevSection()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        前へ
+      </button>
+      <button class="btn btn-primary" onclick="nextSection()">
+        次へ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Section 4: デザイン ===== -->
+  <div class="section" id="section3">
+    <div class="card">
+      <h2 class="section-title">デザインの好み</h2>
+      <p class="section-desc">理想のデザインイメージを教えてください。</p>
+
+      <!-- Design Picker Result (from URL params) -->
+      <div class="design-result" id="designPickerResult" style="display:none;">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          デザインピッカーの選択結果
+        </h4>
+        <div class="design-result-grid">
+          <div class="design-result-item" id="drStyle"><div class="dr-label">スタイル</div><div class="dr-value" id="drStyleVal"></div></div>
+          <div class="design-result-item" id="drColor"><div class="dr-label">カラー</div><div class="dr-value" id="drColorVal"></div></div>
+          <div class="design-result-item" id="drFont"><div class="dr-label">フォント</div><div class="dr-value" id="drFontVal"></div></div>
+          <div class="design-result-item" id="drLayout"><div class="dr-label">レイアウト</div><div class="dr-value" id="drLayoutVal"></div></div>
+        </div>
+      </div>
+
+      <!-- Manual Design Selection -->
+      <div id="manualDesign">
+        <div class="form-group">
+          <label class="form-label">スタイルの好み<span class="optional">任意</span></label>
+          <div class="radio-group" id="stylePreference">
+            <div class="radio-item">
+              <input type="radio" name="designStyle" id="style_simple" value="シンプル・クリーン">
+              <label for="style_simple"><span class="radio-icon"></span>🔲 シンプル・クリーン</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="designStyle" id="style_luxury" value="高級感">
+              <label for="style_luxury"><span class="radio-icon"></span>💎 高級感</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="designStyle" id="style_friendly" value="やさしい・親しみ">
+              <label for="style_friendly"><span class="radio-icon"></span>🌿 やさしい・親しみ</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="designStyle" id="style_modern" value="モダン">
+              <label for="style_modern"><span class="radio-icon"></span>🖤 モダン</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="designStyle" id="style_japanese" value="和風">
+              <label for="style_japanese"><span class="radio-icon"></span>🎋 和風</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="designStyle" id="style_pop" value="ポップ">
+              <label for="style_pop"><span class="radio-icon"></span>🎨 ポップ</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="designStyle" id="style_auto" value="おまかせ">
+              <label for="style_auto"><span class="radio-icon"></span>🤝 おまかせ</label>
+            </div>
+          </div>
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="form-group">
+          <label class="form-label">ブランドカラーはありますか？</label>
+          <div class="radio-group">
+            <div class="radio-item">
+              <input type="radio" name="hasBrandColor" id="brandcolor_yes" value="yes" onchange="toggleBrandColor()">
+              <label for="brandcolor_yes"><span class="radio-icon"></span>ある</label>
+            </div>
+            <div class="radio-item">
+              <input type="radio" name="hasBrandColor" id="brandcolor_no" value="no" onchange="toggleBrandColor()">
+              <label for="brandcolor_no"><span class="radio-icon"></span>ない</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group conditional" id="brandColorInput">
+          <label class="form-label">ブランドカラー</label>
+          <div class="color-input-wrap">
+            <input type="color" id="brandColorPicker" value="#3b82f6" onchange="document.getElementById('brandColorText').value=this.value">
+            <input type="text" id="brandColorText" placeholder="#3b82f6" oninput="try{document.getElementById('brandColorPicker').value=this.value}catch(e){}">
+          </div>
+        </div>
+
+        <div class="form-group conditional" id="colorPreferenceWrap">
+          <label class="form-label">希望のカラー系統</label>
+          <div class="color-chips">
+            <div class="color-chip">
+              <input type="radio" name="colorPref" id="color_blue" value="青系">
+              <label for="color_blue"><span class="color-dot" style="background:#3b82f6"></span>青系</label>
+            </div>
+            <div class="color-chip">
+              <input type="radio" name="colorPref" id="color_green" value="緑系">
+              <label for="color_green"><span class="color-dot" style="background:#22c55e"></span>緑系</label>
+            </div>
+            <div class="color-chip">
+              <input type="radio" name="colorPref" id="color_red" value="赤系">
+              <label for="color_red"><span class="color-dot" style="background:#ef4444"></span>赤系</label>
+            </div>
+            <div class="color-chip">
+              <input type="radio" name="colorPref" id="color_dark" value="黒/グレー系">
+              <label for="color_dark"><span class="color-dot" style="background:#374151"></span>黒/グレー系</label>
+            </div>
+            <div class="color-chip">
+              <input type="radio" name="colorPref" id="color_beige" value="ベージュ系">
+              <label for="color_beige"><span class="color-dot" style="background:#d4a574"></span>ベージュ系</label>
+            </div>
+            <div class="color-chip">
+              <input type="radio" name="colorPref" id="color_pink" value="ピンク系">
+              <label for="color_pink"><span class="color-dot" style="background:#ec4899"></span>ピンク系</label>
+            </div>
+            <div class="color-chip">
+              <input type="radio" name="colorPref" id="color_auto" value="おまかせ">
+              <label for="color_auto"><span class="color-dot" style="background:linear-gradient(135deg,#3b82f6,#ec4899,#f59e0b)"></span>おまかせ</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="form-group">
+        <label class="form-label">参考にしたいサイト<span class="optional">任意</span></label>
+        <p class="form-hint" style="margin-bottom:8px;">「こんな雰囲気がいい」と思うサイトのURLをご入力ください</p>
+        <input type="url" id="refUrl1" placeholder="参考サイト 1" style="margin-bottom:8px;">
+        <input type="url" id="refUrl2" placeholder="参考サイト 2" style="margin-bottom:8px;">
+        <input type="url" id="refUrl3" placeholder="参考サイト 3">
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevSection()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        前へ
+      </button>
+      <button class="btn btn-primary" onclick="nextSection()">
+        次へ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Section 5: コンテンツ ===== -->
+  <div class="section" id="section4">
+    <div class="card">
+      <h2 class="section-title">コンテンツ</h2>
+      <p class="section-desc">サイトに掲載する内容をご入力ください。わかる範囲でOKです。</p>
+
+      <div class="form-group">
+        <label class="form-label">キャッチコピー<span class="optional">任意</span></label>
+        <input type="text" id="catchcopy" placeholder="例：「地域No.1の施工実績」「美と健康をあなたに」">
+        <p class="form-hint">会社のキャッチコピーやスローガンがあれば</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">会社の強み・こだわり<span class="optional">任意</span></label>
+        <textarea id="strengths" placeholder="例：&#10;・創業30年の信頼と実績&#10;・国家資格保有スタッフ在籍&#10;・アフターサポート充実"></textarea>
+        <p class="form-hint">3つ程度、箇条書きでOKです</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">サービス内容<span class="optional">任意</span></label>
+        <textarea id="services" placeholder="例：&#10;・外壁塗装&#10;・屋根塗装&#10;・防水工事&#10;・リフォーム"></textarea>
+        <p class="form-hint">提供しているサービスや商品を箇条書きで</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">代表挨拶<span class="optional">任意</span></label>
+        <textarea id="greeting" placeholder="代表者の挨拶文をご入力ください"></textarea>
+        <div style="margin-top:8px;">
+          <div class="check-item" style="display:inline-block;">
+            <input type="checkbox" id="greetingAuto" value="おまかせ">
+            <label for="greetingAuto"><span class="check-icon"></span>代表挨拶はおまかせで作成してほしい</label>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="form-group">
+        <label class="form-label">実績・数字<span class="optional">任意</span></label>
+        <textarea id="achievements" placeholder="例：&#10;・創業年数：30年&#10;・年間施工数：200件以上&#10;・累計お客様数：5,000組以上"></textarea>
+        <p class="form-hint">信頼感の材料になる数字があれば</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">料金情報<span class="optional">任意</span></label>
+        <textarea id="pricing" placeholder="例：&#10;・外壁塗装：50万円〜&#10;・カット：5,500円&#10;・初回相談：無料"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">よくある質問<span class="optional">任意</span></label>
+        <textarea id="faq" placeholder="例：&#10;Q. 見積もりは無料ですか？&#10;A. はい、無料です。&#10;&#10;Q. 施工期間はどのくらいですか？&#10;A. 通常2〜3週間です。"></textarea>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevSection()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        前へ
+      </button>
+      <button class="btn btn-primary" onclick="nextSection()">
+        次へ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Section 6: 素材 ===== -->
+  <div class="section" id="section5">
+    <div class="card">
+      <h2 class="section-title">素材について</h2>
+      <p class="section-desc">ロゴや写真などの素材についてお聞かせください。</p>
+
+      <div class="form-group">
+        <label class="form-label">ロゴ</label>
+        <div class="radio-group">
+          <div class="radio-item">
+            <input type="radio" name="logoStatus" id="logo_have" value="ロゴあり" onchange="toggleLogoUpload()">
+            <label for="logo_have"><span class="radio-icon"></span>ロゴがある</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" name="logoStatus" id="logo_text" value="テキストロゴでOK" onchange="toggleLogoUpload()">
+            <label for="logo_text"><span class="radio-icon"></span>テキストロゴでOK</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" name="logoStatus" id="logo_request" value="ロゴ制作も依頼" onchange="toggleLogoUpload()">
+            <label for="logo_request"><span class="radio-icon"></span>ロゴ制作も依頼したい</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group conditional" id="logoUploadWrap">
+        <label class="form-label">ロゴデータをアップロード</label>
+        <div class="upload-area" id="logoUploadArea">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <p class="upload-text"><strong>クリック</strong>または<strong>ドラッグ＆ドロップ</strong>でアップロード</p>
+          <p class="upload-hint">PNG / SVG / AI / EPS（推奨）</p>
+        </div>
+        <div class="upload-preview" id="logoPreview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" style="width:20px;height:20px;flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span class="file-name" id="logoFileName">logo.png</span>
+          <button class="remove-file" onclick="removeFile('logo')">削除</button>
+        </div>
+        <input type="file" id="logoFileInput" style="display:none" accept=".png,.svg,.ai,.eps,.jpg,.jpeg,.pdf">
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="form-group">
+        <label class="form-label">写真素材</label>
+        <div class="radio-group">
+          <div class="radio-item">
+            <input type="radio" name="photoStatus" id="photo_have" value="自社写真がある">
+            <label for="photo_have"><span class="radio-icon"></span>📷 自社写真がある</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" name="photoStatus" id="photo_free" value="フリー素材で制作">
+            <label for="photo_free"><span class="radio-icon"></span>🖼️ フリー素材で制作してほしい</label>
+          </div>
+          <div class="radio-item">
+            <input type="radio" name="photoStatus" id="photo_request" value="写真撮影も依頼">
+            <label for="photo_request"><span class="radio-icon"></span>📸 写真撮影も依頼したい</label>
+          </div>
+        </div>
+      </div>
+
+      <hr class="section-divider">
+
+      <div class="form-group">
+        <label class="form-label">その他のご要望<span class="optional">任意</span></label>
+        <textarea id="otherRequests" placeholder="気になること、ご質問、特別なご要望がございましたらご記入ください。"></textarea>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevSection()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        前へ
+      </button>
+      <button class="btn btn-primary" onclick="nextSection()">
+        確認画面へ
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Section 7: 確認 ===== -->
+  <div class="section" id="section6">
+    <div class="card">
+      <h2 class="section-title">入力内容の確認</h2>
+      <p class="section-desc">入力内容をご確認ください。問題なければ送信してください。</p>
+
+      <div id="confirmContent">
+        <!-- dynamically populated -->
+      </div>
+    </div>
+
+    <div class="nav-buttons" style="flex-wrap:wrap;">
+      <button class="btn btn-secondary" onclick="prevSection()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        戻って修正する
+      </button>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-outline" onclick="printForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          印刷する
+        </button>
+        <button class="btn btn-success" onclick="submitForm()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+          送信する
+        </button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+  <span id="toastMsg">送信しました</span>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  let currentSection = 0;
+  const totalSections = 7;
+  const steps = document.querySelectorAll('.progress-step');
+  const sections = document.querySelectorAll('.section');
+
+  // URL params (design picker)
+  const params = new URLSearchParams(window.location.search);
+  const dpStyle = params.get('style');
+  const dpColor = params.get('color');
+  const dpFont = params.get('font');
+  const dpLayout = params.get('layout');
+  const dpTemplate = params.get('template');
+
+  if (dpTemplate) {
+    const el = document.getElementById('designPickerResult');
+    el.style.display = 'block';
+    el.innerHTML = '<div style="padding:16px;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;margin-bottom:16px"><strong style="color:#166534">✅ 選択テンプレート:</strong> <span style="color:#166534">' + dpTemplate + '</span><br><small style="color:#6b7280">テンプレートギャラリーで選択されたデザインをベースに制作します</small></div>';
+  }
+
+  if (dpStyle || dpColor || dpFont || dpLayout) {
+    const el = document.getElementById('designPickerResult');
+    el.style.display = 'block';
+    if (dpStyle) document.getElementById('drStyleVal').textContent = dpStyle;
+    else document.getElementById('drStyle').style.display = 'none';
+    if (dpColor) document.getElementById('drColorVal').textContent = dpColor;
+    else document.getElementById('drColor').style.display = 'none';
+    if (dpFont) document.getElementById('drFontVal').textContent = dpFont;
+    else document.getElementById('drFont').style.display = 'none';
+    if (dpLayout) document.getElementById('drLayoutVal').textContent = dpLayout;
+    else document.getElementById('drLayout').style.display = 'none';
+  }
+
+  // Purpose other toggle
+  document.getElementById('purpose_other').addEventListener('change', function() {
+    document.getElementById('purposeOtherText').classList.toggle('show', this.checked);
+  });
+
+  // Premium other toggle
+  const ppOther = document.getElementById('pp_other');
+  if (ppOther) {
+    ppOther.addEventListener('change', function() {
+      document.getElementById('premiumOtherWrap').classList.toggle('show', this.checked);
+    });
+  }
+
+  // Progress click
+  steps.forEach(function(step) {
+    step.addEventListener('click', function() {
+      const target = parseInt(this.dataset.step);
+      if (target < currentSection) {
+        goToSection(target);
+      }
+    });
+  });
+
+  // Plan selection
+  window.selectPlan = function(plan) {
+    document.querySelectorAll('.plan-card').forEach(function(c) { c.classList.remove('selected'); });
+    var card, radio;
+    if (plan === 'light') { card = document.getElementById('planLight'); radio = document.getElementById('planLightRadio'); }
+    else if (plan === 'standard') { card = document.getElementById('planStandard'); radio = document.getElementById('planStandardRadio'); }
+    else { card = document.getElementById('planPremium'); radio = document.getElementById('planPremiumRadio'); }
+    card.classList.add('selected');
+    radio.checked = true;
+    document.getElementById('planError').classList.remove('show');
+  };
+
+  // Brand color toggle
+  window.toggleBrandColor = function() {
+    var yes = document.getElementById('brandcolor_yes').checked;
+    document.getElementById('brandColorInput').classList.toggle('show', yes);
+    document.getElementById('colorPreferenceWrap').classList.toggle('show', !yes);
+  };
+
+  // Logo upload toggle
+  window.toggleLogoUpload = function() {
+    var have = document.getElementById('logo_have').checked;
+    document.getElementById('logoUploadWrap').classList.toggle('show', have);
+  };
+
+  // File upload mock
+  var logoArea = document.getElementById('logoUploadArea');
+  var logoInput = document.getElementById('logoFileInput');
+
+  logoArea.addEventListener('click', function() { logoInput.click(); });
+  logoArea.addEventListener('dragover', function(e) { e.preventDefault(); this.classList.add('dragover'); });
+  logoArea.addEventListener('dragleave', function() { this.classList.remove('dragover'); });
+  logoArea.addEventListener('drop', function(e) {
+    e.preventDefault();
+    this.classList.remove('dragover');
+    if (e.dataTransfer.files.length) showFilePreview('logo', e.dataTransfer.files[0].name);
+  });
+  logoInput.addEventListener('change', function() {
+    if (this.files.length) showFilePreview('logo', this.files[0].name);
+  });
+
+  function showFilePreview(type, name) {
+    var preview = document.getElementById(type + 'Preview');
+    var fname = document.getElementById(type + 'FileName');
+    fname.textContent = name;
+    preview.classList.add('show');
+  }
+
+  window.removeFile = function(type) {
+    document.getElementById(type + 'Preview').classList.remove('show');
+    document.getElementById(type + 'FileInput').value = '';
+  };
+
+  // Navigation
+  window.nextSection = function() {
+    if (validateSection(currentSection)) {
+      goToSection(currentSection + 1);
+    }
+  };
+
+  window.prevSection = function() {
+    goToSection(currentSection - 1);
+  };
+
+  function goToSection(index) {
+    if (index < 0 || index >= totalSections) return;
+
+    sections[currentSection].classList.remove('active');
+    sections[index].classList.add('active');
+
+    steps[currentSection].classList.remove('active');
+    if (index > currentSection) {
+      for (var i = 0; i <= currentSection; i++) {
+        steps[i].classList.add('completed');
+      }
+    }
+    steps[index].classList.remove('completed');
+    steps[index].classList.add('active');
+
+    currentSection = index;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Auto-scroll progress bar
+    var activeStep = steps[index];
+    activeStep.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+
+    // Build confirmation
+    if (index === totalSections - 1) buildConfirmation();
+  }
+
+  // Validation
+  function validateSection(index) {
+    clearErrors(index);
+    var valid = true;
+
+    if (index === 0) {
+      var reqFields = sections[0].querySelectorAll('[data-required="true"]');
+      reqFields.forEach(function(f) {
+        if (!f.value.trim()) {
+          f.classList.add('error');
+          var errMsg = f.parentElement.querySelector('.error-msg');
+          if (errMsg) errMsg.classList.add('show');
+          valid = false;
+        }
+      });
+    }
+
+    if (index === 1) {
+      var checks = document.querySelectorAll('#sitePurpose input[type="checkbox"]');
+      var anyChecked = Array.from(checks).some(function(c) { return c.checked; });
+      if (!anyChecked) {
+        document.getElementById('purposeError').classList.add('show');
+        valid = false;
+      }
+    }
+
+    if (index === 2) {
+      var planSelected = document.querySelector('input[name="plan"]:checked');
+      if (!planSelected) {
+        document.getElementById('planError').classList.add('show');
+        valid = false;
+      }
+    }
+
+    if (!valid) {
+      var firstError = sections[index].querySelector('.error, .error-msg.show');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    return valid;
+  }
+
+  function clearErrors(index) {
+    sections[index].querySelectorAll('.error').forEach(function(e) { e.classList.remove('error'); });
+    sections[index].querySelectorAll('.error-msg.show').forEach(function(e) { e.classList.remove('show'); });
+  }
+
+  // Clear error on input
+  document.querySelectorAll('[data-required]').forEach(function(el) {
+    el.addEventListener('input', function() {
+      this.classList.remove('error');
+      var errMsg = this.parentElement.querySelector('.error-msg');
+      if (errMsg) errMsg.classList.remove('show');
+    });
+  });
+
+  // Build confirmation
+  function buildConfirmation() {
+    var html = '';
+
+    // Section 1
+    html += '<div class="confirm-group">';
+    html += '<h4>📋 基本情報</h4>';
+    html += row('会社名', val('companyName'));
+    html += row('代表者名', val('representativeName'));
+    html += row('業種', val('industry'));
+    html += row('住所', val('address'));
+    html += row('電話番号', val('phone'));
+    html += row('メールアドレス', val('email'));
+    html += row('営業時間', val('businessHours'));
+    html += row('定休日', val('holidays'));
+    html += row('既存サイトURL', val('existingUrl'));
+    html += row('SNS', val('snsAccounts'));
+    html += '</div>';
+
+    // Section 2
+    html += '<div class="confirm-group">';
+    html += '<h4>🎯 サイトの目的</h4>';
+    var purposes = [];
+    document.querySelectorAll('#sitePurpose input:checked').forEach(function(c) {
+      var v = c.value;
+      if (v === 'その他' && val('purposeOtherInput')) v = 'その他: ' + val('purposeOtherInput');
+      purposes.push(v);
+    });
+    html += row('目的', purposes.join('<br>'));
+    html += row('ターゲット', val('targetAudience'));
+    html += row('競合サイト', val('competitorUrl'));
+    html += '</div>';
+
+    // Section 3
+    html += '<div class="confirm-group">';
+    html += '<h4>📑 ページ構成</h4>';
+    var plan = document.querySelector('input[name="plan"]:checked');
+    var planText = '';
+    if (plan) {
+      if (plan.value === 'light') planText = 'ライトプラン（1ページ完結型）15万円〜';
+      else if (plan.value === 'standard') {
+        planText = 'スタンダードプラン（3〜5ページ）30万円〜';
+        var sp = [];
+        sp.push('トップページ');
+        document.querySelectorAll('#planStandard .plan-pages input[type="checkbox"]:not(:disabled):checked').forEach(function(c) { sp.push(c.value); });
+        if (sp.length > 1) planText += '<br>ページ: ' + sp.join('、');
+      } else {
+        planText = 'プレミアムプラン（6ページ以上）50万円〜';
+        var pp = [];
+        document.querySelectorAll('#planPremium .plan-pages input[type="checkbox"]:checked').forEach(function(c) {
+          var v = c.value;
+          if (v === 'その他' && val('premiumOtherInput')) v = 'その他: ' + val('premiumOtherInput');
+          pp.push(v);
+        });
+        if (pp.length) planText += '<br>追加ページ: ' + pp.join('、');
+      }
+    }
+    html += row('プラン', planText);
+    html += '</div>';
+
+    // Section 4
+    html += '<div class="confirm-group">';
+    html += '<h4>🎨 デザインの好み</h4>';
+    if (dpStyle || dpColor || dpFont || dpLayout) {
+      html += row('デザインピッカー', [dpStyle, dpColor, dpFont, dpLayout].filter(Boolean).join(' / '));
+    }
+    var styleR = document.querySelector('input[name="designStyle"]:checked');
+    html += row('スタイル', styleR ? styleR.value : '');
+    var brandC = document.querySelector('input[name="hasBrandColor"]:checked');
+    if (brandC && brandC.value === 'yes') {
+      html += row('ブランドカラー', val('brandColorText'));
+    } else {
+      var colorP = document.querySelector('input[name="colorPref"]:checked');
+      html += row('カラーの好み', colorP ? colorP.value : '');
+    }
+    html += row('参考サイト1', val('refUrl1'));
+    html += row('参考サイト2', val('refUrl2'));
+    html += row('参考サイト3', val('refUrl3'));
+    html += '</div>';
+
+    // Section 5
+    html += '<div class="confirm-group">';
+    html += '<h4>📝 コンテンツ</h4>';
+    html += row('キャッチコピー', val('catchcopy'));
+    html += row('強み・こだわり', nl2br(val('strengths')));
+    html += row('サービス内容', nl2br(val('services')));
+    var greetingText = val('greeting');
+    var greetingAuto = document.getElementById('greetingAuto').checked;
+    html += row('代表挨拶', greetingAuto ? 'おまかせ' : nl2br(greetingText));
+    html += row('実績・数字', nl2br(val('achievements')));
+    html += row('料金情報', nl2br(val('pricing')));
+    html += row('よくある質問', nl2br(val('faq')));
+    html += '</div>';
+
+    // Section 6
+    html += '<div class="confirm-group">';
+    html += '<h4>📦 素材</h4>';
+    var logoR = document.querySelector('input[name="logoStatus"]:checked');
+    var logoText = logoR ? logoR.value : '';
+    if (logoR && logoR.value === 'ロゴあり') {
+      var fn = document.getElementById('logoFileName').textContent;
+      var preview = document.getElementById('logoPreview');
+      if (preview.classList.contains('show')) logoText += '（ファイル: ' + fn + '）';
+    }
+    html += row('ロゴ', logoText);
+    var photoR = document.querySelector('input[name="photoStatus"]:checked');
+    html += row('写真素材', photoR ? photoR.value : '');
+    html += row('その他の要望', nl2br(val('otherRequests')));
+    html += '</div>';
+
+    document.getElementById('confirmContent').innerHTML = html;
+  }
+
+  function val(id) {
+    var el = document.getElementById(id);
+    if (!el) return '';
+    return (el.value || '').trim();
+  }
+
+  function esc(str) {
+    var d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+
+  function nl2br(str) {
+    if (!str) return '';
+    return esc(str).replace(/\n/g, '<br>');
+  }
+
+  function row(label, value) {
+    return '<div class="confirm-row"><span class="c-label">' + esc(label) + '</span><span class="c-value">' + (value || '') + '</span></div>';
+  }
+
+  // Submit
+  window.submitForm = async function() {
+    var btn = document.querySelector('.btn-success');
+    btn.disabled = true;
+    btn.textContent = '送信中...';
+
+    try {
+      var fd = new FormData();
+
+      // 基本情報
+      var fields = {
+        companyName: 'companyName', representative: 'representative',
+        industry: 'industry', address: 'address', phone: 'phone',
+        email: 'email', hours: 'hours', holidays: 'holidays',
+        website: 'existingUrl', sns: 'sns'
+      };
+      for (var key in fields) {
+        var el = document.getElementById(fields[key]) || document.querySelector('[name="' + fields[key] + '"]');
+        if (el) fd.append(key, el.value || '');
+      }
+
+      // 目的（チェックボックス）
+      var purposes = [];
+      document.querySelectorAll('input[name="purpose"]:checked, input[type="checkbox"][data-group="purpose"]:checked').forEach(function(c) {
+        purposes.push(c.value || c.nextElementSibling?.textContent || c.parentElement?.textContent?.trim());
+      });
+      fd.append('purpose', purposes.join(', '));
+
+      // プラン
+      var planEl = document.querySelector('input[name="plan"]:checked, .plan-card.selected, .plan-option.active');
+      fd.append('plan', planEl ? (planEl.value || planEl.dataset.plan || planEl.textContent?.trim()?.split('\n')[0]) : '');
+
+      // デザイン（URLパラメータ or フォーム内選択）
+      var params = new URLSearchParams(window.location.search);
+      fd.append('designStyle', params.get('style') || '');
+      fd.append('designColor', params.get('color') || '');
+      fd.append('designFont', params.get('font') || '');
+      fd.append('designLayout', params.get('layout') || '');
+      fd.append('template', params.get('template') || '');
+
+      // カラー選択
+      var colorEl = document.querySelector('input[name="colorPref"]:checked, .color-chip.selected');
+      if (colorEl) fd.append('brandColor', colorEl.value || colorEl.dataset.color || '');
+
+      // コンテンツ
+      var contentFields = ['catchcopy', 'strengths', 'services', 'greeting', 'achievements', 'pricing', 'faq'];
+      contentFields.forEach(function(f) {
+        var el = document.getElementById(f) || document.querySelector('[name="' + f + '"]');
+        if (el) fd.append(f, el.value || '');
+      });
+
+      // 素材ステータス
+      var logoEl = document.querySelector('input[name="logo"]:checked, input[name="logoStatus"]:checked');
+      fd.append('logoStatus', logoEl ? (logoEl.value || '') : '');
+      var photoEl = document.querySelector('input[name="photo"]:checked, input[name="photoStatus"]:checked');
+      fd.append('photoStatus', photoEl ? (photoEl.value || '') : '');
+
+      // その他要望
+      var otherEl = document.getElementById('otherRequests') || document.querySelector('[name="otherRequests"]');
+      if (otherEl) fd.append('otherRequests', otherEl.value || '');
+
+      // ファイル
+      var fileInputs = document.querySelectorAll('input[type="file"]');
+      fileInputs.forEach(function(input) {
+        if (input.files) {
+          for (var i = 0; i < input.files.length; i++) {
+            fd.append('files', input.files[i]);
+          }
+        }
+      });
+
+      var resp = await fetch('http://210.131.216.178:8080/api/intake', {
+        method: 'POST',
+        body: fd
+      });
+      var data = await resp.json();
+
+      if (data.success) {
+        showToast('送信完了！注文キー: ' + data.orderKey);
+        btn.textContent = '✅ 送信完了（' + data.orderKey + '）';
+        btn.style.background = '#22c55e';
+      } else {
+        throw new Error(data.message);
+      }
+    } catch (err) {
+      showToast('送信エラー: ' + err.message);
+      btn.disabled = false;
+      btn.textContent = '送信する';
+    }
+  };
+
+  // Print
+  window.printForm = function() {
+    document.getElementById('printDate').textContent = '出力日: ' + new Date().toLocaleDateString('ja-JP');
+    sections.forEach(function(s) { s.classList.remove('print-active'); });
+    document.getElementById('section6').classList.add('print-active');
+    window.print();
+  };
+
+  // Toast
+  function showToast(msg) {
+    var toast = document.getElementById('toast');
+    document.getElementById('toastMsg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 3000);
+  }
+
+})();
+</script>
+</body>
+</html>
